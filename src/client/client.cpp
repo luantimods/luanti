@@ -1480,6 +1480,7 @@ void Client::sendPlayerPos()
 			player->last_speed           == player->getSpeed()    &&
 			player->last_pitch           == player->getPitch()    &&
 			player->last_yaw             == player->getYaw()      &&
+			player->last_roll            == player->getRoll()     &&
 			player->last_keyPressed      == keyPressed            &&
 			player->last_camera_fov      == camera_fov            &&
 			player->last_camera_inverted == camera_inverted       &&
@@ -1503,6 +1504,7 @@ void Client::sendPlayerPos()
 	player->last_speed           = player->getSpeed();
 	player->last_pitch           = player->getPitch();
 	player->last_yaw             = player->getYaw();
+	player->last_roll            = player->getRoll();
 	player->last_keyPressed      = keyPressed;
 	player->last_camera_fov      = camera_fov;
 	player->last_camera_inverted = camera_inverted;

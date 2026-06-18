@@ -81,6 +81,7 @@ public:
 	v3f last_speed;
 	float last_pitch = 0.0f;
 	float last_yaw = 0.0f;
+	float last_roll = 0.0f;
 	u32 last_keyPressed = 0;
 	u8 last_camera_fov = 0;
 	u8 last_wanted_range = 0;
@@ -123,8 +124,11 @@ public:
 	void setYaw(f32 yaw) { m_yaw = yaw; }
 	f32 getYaw() const { return m_yaw; }
 
-	void setPitch(f32 pitch) { m_pitch = pitch; }
+	void setPitch(f32 pitch) { m_pitch = pitch; m_roll = pitch; }
 	f32 getPitch() const { return m_pitch; }
+
+	void setRoll(f32 roll) { m_roll = roll; }
+	f32 getRoll() const { return m_roll; }
 
 	inline void setPosition(const v3f &position)
 	{
@@ -205,6 +209,7 @@ private:
 	u16 m_breath = PLAYER_MAX_BREATH_DEFAULT;
 	f32 m_yaw = 0.0f;
 	f32 m_pitch = 0.0f;
+	f32 m_roll = 0.0f;
 	aabb3f m_collisionbox = aabb3f(-BS * 0.30f, 0.0f, -BS * 0.30f, BS * 0.30f,
 		BS * 1.75f, BS * 0.30f);
 	float m_eye_height = 1.625f;

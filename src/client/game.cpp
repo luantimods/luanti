@@ -565,6 +565,7 @@ void Game::run()
 		if (m_cache_cam_smoothing <= 0.0f) {
 			cam_view.camera_yaw = cam_view_target.camera_yaw;
 			cam_view.camera_pitch = cam_view_target.camera_pitch;
+			cam_view.camera_roll = cam_view_target.camera_roll;
 		} else {
 			f32 cam_damp_lambda = 1.0f / m_cache_cam_smoothing * dtime;
 			cam_view.camera_yaw = damp(
@@ -575,6 +576,11 @@ void Game::run()
 			cam_view.camera_pitch = damp(
 					cam_view.camera_pitch,
 					cam_view_target.camera_pitch,
+					cam_damp_lambda
+			);
+			cam_view.camera_roll = damp(
+					cam_view.camera_roll,
+					cam_view_target.camera_roll,
 					cam_damp_lambda
 			);
 		}
@@ -2031,7 +2037,7 @@ void Game::updateCameraOrientation(CameraOrientation *cam, float dtime)
 	if (input->isKeyDown(KeyType::CAMERA_PITCH_DOWN))
 		cam->camera_pitch += rate;
 
-	cam->camera_pitch = rangelim(cam->camera_pitch, -90, 90);
+	// cam->camera_pitch = rangelim(cam->camera_pitch, -90, 90);
 }
 
 
@@ -2069,6 +2075,7 @@ void Game::updatePlayerControl(const CameraOrientation &cam)
 		isKeyDown(KeyType::PLACE),
 		cam.camera_pitch,
 		cam.camera_yaw,
+		cam.camera_roll,
 		input->getJoystickSpeed(),
 		input->getJoystickDirection()
 	);
@@ -2230,6 +2237,7 @@ void Game::handleClientEvent_PlayerForceMove(ClientEvent *event, CameraOrientati
 {
 	cam->camera_yaw = event->player_force_move.yaw;
 	cam->camera_pitch = event->player_force_move.pitch;
+	cam->camera_roll = event->player_force_move.roll;
 }
 
 void Game::handleClientEvent_DeathscreenLegacy(ClientEvent *event, CameraOrientation *cam)

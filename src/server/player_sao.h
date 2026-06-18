@@ -88,6 +88,11 @@ public:
 	void setLookPitchAndSend(const float pitch);
 	f32 getLookPitch() const { return m_pitch; }
 	f32 getRadLookPitch() const { return m_pitch * core::DEGTORAD; }
+	void setLookRoll(const float roll);
+	// Data should not be sent at player initialization
+	void setLookRollAndSend(const float roll);
+	f32 getLookRoll() const { return m_roll; }
+	f32 getRadLookRoll() const { return m_roll * core::DEGTORAD; }
 	// Deprecated
 	f32 getRadLookPitchDep() const { return -1.0 * m_pitch * core::DEGTORAD; }
 	void setFov(const float pitch);
@@ -215,6 +220,7 @@ private:
 	u16 m_breath = PLAYER_MAX_BREATH_DEFAULT;
 	f32 m_pitch = 0.0f;
 	f32 m_fov = 0.0f;
+	f32 m_roll = 0.0f;
 	s16 m_wanted_range = 0.0f;
 
 	bool m_camera_inverted = false; // this is not stored in the player db

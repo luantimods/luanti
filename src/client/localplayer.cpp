@@ -539,6 +539,7 @@ void LocalPlayer::applyControl(float dtime, Environment *env)
 
 	setPitch(control.pitch);
 	setYaw(control.yaw);
+	setRoll(control.roll);
 
 	// Nullify speed and don't run positioning code if the player is attached
 	if (getParent()) {

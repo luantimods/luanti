@@ -2099,14 +2099,15 @@ void Server::SendMovePlayer(PlayerSAO *sao)
 		SendActiveObjectMessages(sao->getPeerID(), data);
 	}
 
-	NetworkPacket pkt(TOCLIENT_MOVE_PLAYER, sizeof(v3f) + sizeof(f32) * 2, sao->getPeerID());
-	pkt << sao->getBasePosition() << sao->getLookPitch() << sao->getRotation().Y;
+	NetworkPacket pkt(TOCLIENT_MOVE_PLAYER, sizeof(v3f) + sizeof(f32) * 3, sao->getPeerID());
+	pkt << sao->getBasePosition() << sao->getLookPitch() << sao->getRotation().Y << sao->getLookRoll();
 
 	{
-		verbosestream << "Server: Sending TOCLIENT_MOVE_PLAYER"
+		std::cout << "Server: Sending TOCLIENT_MOVE_PLAYER"
 				<< " pos=" << sao->getBasePosition()
 				<< " pitch=" << sao->getLookPitch()
 				<< " yaw=" << sao->getRotation().Y
+				<< " roll=" << sao->getLookRoll()
 				<< std::endl;
 	}
 

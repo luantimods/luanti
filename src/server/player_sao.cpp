@@ -449,6 +449,20 @@ void PlayerSAO::setLookPitchAndSend(const float pitch)
 	m_env->getGameDef()->SendMovePlayer(this);
 }
 
+void PlayerSAO::setLookRoll(const float roll)
+{
+	if (m_player && roll != m_roll)
+		m_player->setDirty(true);
+
+	m_roll = roll;
+}
+
+void PlayerSAO::setLookRollAndSend(const float roll)
+{
+	setLookRoll(roll);
+	m_env->getGameDef()->SendMovePlayer(this);
+}
+
 u32 PlayerSAO::punch(v3f dir,
 	const ToolCapabilities &toolcap,
 	ServerActiveObject *puncher,
