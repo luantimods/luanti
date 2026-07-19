@@ -577,9 +577,12 @@ void Client::handleCommand_MovePlayer(NetworkPacket* pkt)
 	assert(player != NULL);
 
 	v3f pos;
-	f32 pitch, yaw, roll;
+	f32 pitch, yaw, roll = 0;
 
-	*pkt >> pos >> pitch >> yaw >> roll;
+	*pkt >> pos >> pitch >> yaw;
+	if (pkt->getRemainingBytes()) {
+		*pkt >> roll;
+	}
 
 	player->setPosition(pos);
 

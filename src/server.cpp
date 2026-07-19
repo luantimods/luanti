@@ -2103,7 +2103,7 @@ void Server::SendMovePlayer(PlayerSAO *sao)
 	pkt << sao->getBasePosition() << sao->getLookPitch() << sao->getRotation().Y << sao->getLookRoll();
 
 	{
-		std::cout << "Server: Sending TOCLIENT_MOVE_PLAYER"
+		verbosestream << "Server: Sending TOCLIENT_MOVE_PLAYER"
 				<< " pos=" << sao->getBasePosition()
 				<< " pitch=" << sao->getLookPitch()
 				<< " yaw=" << sao->getRotation().Y

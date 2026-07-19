@@ -1393,6 +1393,19 @@ int ObjectRef::l_get_look_horizontal(lua_State *L)
 	return 1;
 }
 
+// get_look_roll(self)
+int ObjectRef::l_get_look_roll(lua_State *L)
+{
+	NO_MAP_LOCK_REQUIRED;
+	ObjectRef *ref = checkObject<ObjectRef>(L, 1);
+	PlayerSAO* playersao = getplayersao(ref);
+	if (playersao == nullptr)
+		return 0;
+
+	lua_pushnumber(L, playersao->getRadLookRoll());
+	return 1;
+}
+
 // set_look_vertical(self, radians)
 int ObjectRef::l_set_look_vertical(lua_State *L)
 {
@@ -2946,6 +2959,7 @@ luaL_Reg ObjectRef::methods[] = {
 	luamethod(ObjectRef, get_look_yaw),
 	luamethod(ObjectRef, get_look_vertical),
 	luamethod(ObjectRef, get_look_horizontal),
+	luamethod(ObjectRef, get_look_roll),
 	luamethod(ObjectRef, set_look_horizontal),
 	luamethod(ObjectRef, set_look_vertical),
 	luamethod(ObjectRef, set_look_roll),
