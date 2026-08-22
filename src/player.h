@@ -79,7 +79,8 @@ struct PlayerControl
 	inline bool isMoving() const { return movement_speed > 0.001f; }
 
 	// For server use
-	void unpackKeysPressed(u32 keypress_bits);
+	u32 current_keypress_bits = 0;
+	bool unpackKeysPressed(u32 keypress_bits);
 	v2f getMovement() const;
 
 	u8 direction_keys = 0;

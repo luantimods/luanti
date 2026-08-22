@@ -38,6 +38,8 @@ public:
 	void on_playerReceiveFields(ServerActiveObject *player,
 			const std::string &formname, const StringMap &fields);
 	void on_authplayer(const std::string &name, const std::string &ip, bool is_success);
+	void on_keys_changed(ServerActiveObject *player, s32 keys);
+	void on_player_moved(ServerActiveObject *player);
 
 	// Player inventory callbacks
 	// Return number of accepted items to be moved

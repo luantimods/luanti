@@ -440,6 +440,9 @@ void Server::handleCommand_GotBlocks(NetworkPacket* pkt)
 void Server::process_PlayerPos(RemotePlayer *player, PlayerSAO *playersao,
 	NetworkPacket *pkt)
 {
+	if (pkt->getRemainingBytes() < 12 + 12 + 4 + 4 + 4 + 1 + 1)
+		return;
+
 	v3s32 ps, ss;
 	s32 f32pitch, f32yaw;
 	u8 f32fov;
@@ -458,32 +461,25 @@ void Server::process_PlayerPos(RemotePlayer *player, PlayerSAO *playersao,
 	u8 bits = 0; // bits instead of bool so it is extensible later
 
 	*pkt >> keyPressed;
-	player->control.unpackKeysPressed(keyPressed);
+	if (player->control.unpackKeysPressed(keyPressed)) {
+		m_script->on_keys_changed(playersao, keyPressed);
+	}
 
 	*pkt >> f32fov;
 	fov = (f32)f32fov / 80.0f;
 	*pkt >> wanted_range;
 
-	bool have_movement_data = false;
-	do {
-		if (!pkt->hasRemainingBytes())
-			break;
-		// >= 5.8.0-dev
+	if (pkt->getRemainingBytes() >= 1)
 		*pkt >> bits;
 
-		if (!pkt->hasRemainingBytes())
-			break;
-		// >= 5.10.0-dev
+	if (pkt->getRemainingBytes() >= 8) {
 		f32 movement_speed;
 		*pkt >> movement_speed;
 		if (movement_speed != movement_speed) // NaN
 			movement_speed = 0.0f;
 		player->control.movement_speed = std::clamp(movement_speed, 0.0f, 1.0f);
 		*pkt >> player->control.movement_direction;
-		have_movement_data = true;
-	} while (0);
-
-	if (!have_movement_data) {
+	} else {
 		player->control.movement_speed = 0.0f;
 		player->control.movement_direction = 0.0f;
 		player->control.setMovementFromKeys();
@@ -499,6 +495,11 @@ void Server::process_PlayerPos(RemotePlayer *player, PlayerSAO *playersao,
 		// Only update player positions when moving freely
 		// to not interfere with attachment handling
 		playersao->setBasePosition(position);
+
+		if (position != playersao->getBasePosition()) {
+			m_script->on_player_moved(playersao);
+		}
+
 		player->setSpeed(speed);
 	}
 	playersao->setLookPitch(pitch);
@@ -1826,11 +1827,11 @@ void Server::handleCommand_UpdateClientInfo(NetworkPacket *pkt)
 	*pkt >> info.real_hud_scaling;
 	*pkt >> info.max_fs_size.X;
 	*pkt >> info.max_fs_size.Y;
-	info.touch_controls = false;
-
-	if (pkt->hasRemainingBytes()) {
-		// >= 5.9.0-dev
+	try {
+		// added in 5.9.0
 		*pkt >> info.touch_controls;
+	} catch (PacketError &e) {
+		info.touch_controls = false;
 	}
 
 	session_t peer_id = pkt->getPeerId();

@@ -229,8 +229,11 @@ u32 PlayerControl::getKeysPressed() const
 }
 
 
-void PlayerControl::unpackKeysPressed(u32 keypress_bits)
+bool PlayerControl::unpackKeysPressed(u32 keypress_bits)
 {
+
+	if (current_keypress_bits == keypress_bits) { return false; }
+
 	direction_keys = keypress_bits & 0xf;
 	jump  = keypress_bits & (1 << 4);
 	aux1  = keypress_bits & (1 << 5);
@@ -238,6 +241,8 @@ void PlayerControl::unpackKeysPressed(u32 keypress_bits)
 	dig   = keypress_bits & (1 << 7);
 	place = keypress_bits & (1 << 8);
 	zoom  = keypress_bits & (1 << 9);
+
+	return true;
 }
 
 v2f PlayerControl::getMovement() const

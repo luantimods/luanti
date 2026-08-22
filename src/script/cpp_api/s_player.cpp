@@ -235,6 +235,32 @@ void ScriptApiPlayer::on_authplayer(const std::string &name, const std::string &
 	runCallbacks(3, RUN_CALLBACKS_MODE_FIRST);
 }
 
+void ScriptApiPlayer::on_keys_changed(ServerActiveObject *player,
+		s32 keys)
+{
+	SCRIPTAPI_PRECHECKHEADER
+
+	// Get core.registered_on_keys_changed
+	lua_getglobal(L, "core");
+	lua_getfield(L, -1, "registered_on_keys_changed");
+	// Call callbacks
+	objectrefGetOrCreate(L, player);
+	lua_pushnumber(L, keys);
+	runCallbacks(2, RUN_CALLBACKS_MODE_OR);
+}
+
+void ScriptApiPlayer::on_player_moved(ServerActiveObject *player)
+{
+	SCRIPTAPI_PRECHECKHEADER
+
+	// Get core.registered_on_respawnplayers
+	lua_getglobal(L, "core");
+	lua_getfield(L, -1, "registered_on_player_moved");
+	// Call callbacks
+	objectrefGetOrCreate(L, player);
+	runCallbacks(1, RUN_CALLBACKS_MODE_OR);
+}
+
 void ScriptApiPlayer::pushMoveArguments(
 		const MoveAction &ma, int count,
 		ServerActiveObject *player)
